@@ -1,0 +1,65 @@
+:root {
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif;
+  color: #1d2925;
+  background: #f7f8f4;
+  line-height: 1.55;
+  --accent: #245844;
+  --line: #cbd2c8;
+  --muted: #505e55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.mast { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); background: #fff; }
+.mast span { display: block; max-width: 56rem; margin: auto; padding: .75rem 1.25rem; color: var(--accent); font-weight: 750; letter-spacing: .035em; }
+main { max-width: 56rem; margin: auto; padding: 1.6rem 1.25rem 3rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.55rem, 4vw, 2.35rem); line-height: 1.28; letter-spacing: -.025em; }
+h2 { font-size: 1.08rem; line-height: 1.45; margin-bottom: .8rem; }
+.intro { margin-bottom: 1.3rem; }
+.intro p, .export > p { margin-top: .55rem; }
+fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+section { min-width: 0; padding: 1.1rem 1.25rem; margin-bottom: .85rem; border: 1px solid var(--line); border-radius: .65rem; background: #fff; }
+label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .3rem; }
+input, select, button { font: inherit; }
+input, select { width: 100%; max-width: 100%; min-width: 0; padding: .48rem .6rem; border: 1px solid #849288; border-radius: .35rem; background: #fff; color: inherit; }
+input[type=file] { display: block; overflow: hidden; }
+input::file-selector-button { font: inherit; margin-right: .7rem; }
+input[readonly] { background: #f4f6f2; }
+button { min-height: 2.5rem; padding: .37rem .75rem; border: 1px solid #819086; border-radius: .35rem; background: #fff; color: #253c30; cursor: pointer; }
+button:hover:enabled { background: #edf3ed; }
+button:disabled { color: #606a62; border-color: #ced4ce; background: #f1f3f0; cursor: default; }
+:focus-visible { outline: 3px solid #216cb1; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .85rem 1rem; }
+.grid > *, .file-info { min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.copy-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; }
+.hint, .source-time, .original-name, #empty { color: var(--muted); font-size: .86rem; }
+.hint { margin-top: .35rem; }
+.notice { margin-top: .85rem; padding: .5rem .7rem; border-inline-start: 3px solid #859d81; background: #f4f7f1; font-size: .88rem; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.section-head h2 { margin: 0; }
+#file-list { margin: 0; padding: 0; list-style: none; }
+#empty { padding: .7rem 0 .15rem; }
+.file-row { display: grid; grid-template-columns: minmax(0, 1fr) 10.5rem; gap: .5rem .9rem; align-items: center; padding: .7rem 0; border-top: 1px solid #dce1d9; }
+.file-row:first-child { margin-top: .6rem; }
+.file-row:last-child { padding-bottom: 0; }
+.file-info > p { overflow-wrap: anywhere; word-break: normal; }
+.planned-name { font-weight: 680; }
+.row-error { color: #8a341d; font-size: .88rem; }
+.row-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
+.row-actions button { padding-inline: .15rem; font-size: .86rem; }
+.export { border-top: 3px solid var(--accent); }
+.export h2 { margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.primary:enabled { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+.primary:hover:enabled { background: #163f2f; }
+#status { min-height: 1.5em; margin-top: .65rem; font-size: .9rem; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) {
+  main { padding: 1.15rem .75rem 2rem; }
+  .mast span { padding-inline: .85rem; }
+  section { padding: .9rem .8rem; }
+  .grid, .file-row { grid-template-columns: minmax(0, 1fr); }
+  .row-actions { width: min(100%, 11rem); justify-self: end; }
+}

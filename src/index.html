@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>講義写真のファイル名整形 | Xpotato Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header class="mast"><span>Xpotato Lab</span></header>
+  <main>
+    <header class="intro">
+      <h1>講義写真のファイル名整形</h1>
+      <p>講義写真を並べて、科目名と連番を付けたコピーを ZIP で保存します。元のファイルはそのままです。</p>
+    </header>
+    <noscript><p class="notice">このツールを使うには JavaScript を有効にしてください。</p></noscript>
+    <fieldset id="inputs" disabled>
+      <legend class="sr-only">写真とファイル名の設定</legend>
+      <section aria-labelledby="choose-title">
+        <h2 id="choose-title">1. 写真を選ぶ</h2>
+        <label for="photos">追加する画像ファイル</label>
+        <input id="photos" type="file" multiple aria-describedby="photo-help">
+        <p class="hint" id="photo-help">複数選択できます。もう一度選ぶと一覧の末尾に追加されます。</p>
+      </section>
+      <section aria-labelledby="settings-title">
+        <h2 id="settings-title">2. ファイル名を設定する</h2>
+        <div class="grid">
+          <div><label for="subject">科目名</label><input id="subject" type="text" autocomplete="off" placeholder="例　情報科学" aria-describedby="subject-help"></div>
+          <div><label for="start">開始番号</label><input id="start" type="text" inputmode="numeric" autocomplete="off" value="1"></div>
+          <div class="wide"><label for="clean-subject">ファイル名に使う科目名</label><div class="copy-line"><input id="clean-subject" readonly placeholder="整形後の科目名"><button id="copy-subject" type="button" disabled>コピー</button></div>
+          <p class="hint" id="subject-help">使えない記号や制御文字は「_」に置き換え、前後の空白とピリオドを除きます。長い科目名は UTF-8 で最大 <span id="subject-limit"></span> バイトに収めます。</p></div>
+          <div><label for="date-source">日時の出典</label><select id="date-source" aria-describedby="time-help"><option value="manual">手入力の講義日時</option><option value="modified">ファイル更新日時（ブラウザが返す値）</option></select></div>
+          <div id="manual-field"><label for="lecture-date">講義日時（現地時刻）</label><input id="lecture-date" type="datetime-local" step="1" aria-describedby="manual-help"><p class="hint" id="manual-help">全件に適用します。秒を省くと 00 秒になります。</p></div>
+        </div>
+        <p class="notice" id="time-help">EXIF撮影時刻は読みません。更新日時は撮影日時と異なる場合があります。</p>
+      </section>
+      <section aria-labelledby="preview-title">
+        <div class="section-head"><h2 id="preview-title">3. ファイル名と日時の出典を確認する</h2><button type="button" id="clear-list" disabled>一覧をクリア</button></div>
+        <p class="hint" id="queue-summary">0 枚</p>
+        <p id="empty">選んだ写真がここに表示されます。</p>
+        <ol id="file-list" aria-label="ZIP に入れる順序"></ol>
+      </section>
+    </fieldset>
+    <section class="export" aria-labelledby="export-title">
+      <h2 id="export-title">ZIP を保存する</h2>
+      <p>写真を外部に送信せず、元のバイト列をそのまま格納します。EXIF に GPS 情報が含まれる場合は、保存した写真にも残ります。</p>
+      <p class="hint" id="batch-limit"></p>
+      <div class="actions"><button type="button" id="download" class="primary" disabled>ZIP をダウンロード</button><button type="button" id="cancel" disabled>作成を中止</button></div>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true">写真を選んでください。</p>
+    </section>
+  </main>
+</body>
+</html>
